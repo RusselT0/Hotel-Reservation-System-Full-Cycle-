@@ -1,0 +1,271 @@
+/* =========================
+   AVAILABILITY FORM
+========================= */
+
+.availability-form {
+    position: relative;
+    z-index: 3;
+
+    width: 92%;
+    max-width: 1100px;
+
+    /* Keep overlapping the hero image */
+    margin: -40px auto 0;
+
+    /* Increase card height through padding */
+    padding: 30px 25px;
+
+    background-color: #4F543E;
+    border-radius: var(--radius-control);
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr 0.8fr auto;
+
+    align-items: end;
+    gap: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: var(--font-small);
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #F2EFE7;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 0 14px;
+
+    background-color: var(--surface);
+    color: var(--ink-strong);
+
+    border: 2px solid transparent;
+    border-radius: var(--radius-control);
+
+    font-family: inherit;
+    font-size: var(--font-small);
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* HOVER EFFECT */
+.form-group input:hover,
+.form-group select:hover {
+    border: 2px solid #C9A86A;
+    background-color: var(--surface);
+
+    box-shadow: 0 0 8px rgba(201, 168, 106, 0.35);
+}
+
+/* FOCUS EFFECT */
+.form-group input:focus,
+.form-group select:focus {
+    border: 2px solid #D8B878;
+    background-color: var(--surface);
+
+    box-shadow:
+        0 0 0 4px rgba(216, 184, 120, 0.35),
+        0 0 15px rgba(216, 184, 120, 0.45);
+}
+
+/* DATE PICKER ICON */
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+/* PLACEHOLDER */
+
+.form-group input::placeholder {
+    color: var(--muted-text);
+}
+
+.availability-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+    padding: 0 22px;
+
+    background-color: var(--action-gold);
+    color: var(--on-primary);
+
+    border: 1px solid transparent;
+    border-radius: 25px;
+
+    font-family: inherit;
+    font-size: var(--font-small);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* BUTTON HOVER */
+
+.availability-btn:hover {
+    background-color: var(--action-gold-hover);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.28),
+        0 0 12px rgba(201, 168, 106, 0.35);
+}
+
+/* BUTTON CLICK */
+
+.availability-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.availability-btn:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+}
+
+/* LABEL HIGHLIGHT WHEN FIELD IS FOCUSED */
+.form-group:focus-within label {
+    color: #E8C98C;
+    transition: color 0.2s ease;
+}
+
+/* AVAILABILITY VALIDATION MODAL */
+.availability-error-modal {
+    width: min(90%, 420px);
+    max-width: 420px;
+    margin: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: var(--radius-panel);
+
+    background: var(--surface);
+    color: var(--ink-strong);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Dark overlay */
+.availability-error-modal::backdrop {
+    background: rgba(0, 0, 0, 0.60);
+}
+
+/* Modal content */
+.availability-error-content {
+    padding: 35px 30px;
+    text-align: center;
+}
+
+/* Error icon */
+.availability-error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background: var(--status-error-bg);
+    color: var(--status-error);
+
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Heading */
+.availability-error-content h2 {
+    margin-bottom: 12px;
+
+    font-size: 22px;
+    color: var(--ink-strong);
+}
+
+/* Error message */
+.availability-error-content p {
+    margin-bottom: 25px;
+
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted-text);
+}
+
+/* Close button */
+.availability-error-close {
+    padding: 12px 28px;
+
+    border: none;
+    border-radius: var(--radius-control);
+
+    background: var(--action-gold);
+    color: var(--on-primary);
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.availability-error-close:hover {
+    background: var(--action-gold-hover);
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .availability-btn,
+    .form-group input,
+    .form-group select {
+        transition: none;
+    }
+}
+
+/* Clear press and loading feedback while checking availability. */
+.availability-btn:disabled {
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+    background: var(--action-gold-hover);
+}
+.availability-btn:active:not(:disabled) { transform: scale(.98); }
+.availability-btn { transition-duration: var(--motion-fast, 160ms); }
+@media (prefers-reduced-motion: reduce) {
+    .availability-btn, .form-group input, .form-group select { transition: none; }
+    .availability-btn:hover, .availability-btn:active { transform: none; }
+}
+
+/* Compact landing labels keep the booking card aligned. */
+.landing-page .availability-form .form-group label {
+    font-size: .8125rem;
+    letter-spacing: .4px;
+    line-height: 1.35;
+}

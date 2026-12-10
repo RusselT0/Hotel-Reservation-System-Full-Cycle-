@@ -1,0 +1,105 @@
+.report-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.report-chart {
+    min-width: 0;
+}
+
+.report-chart h3 {
+    color: var(--ink-strong);
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.report-chart-wide {
+    grid-column: 1 / -1;
+}
+
+.report-chart-canvas {
+    position: relative;
+    min-width: 0;
+    height: 280px;
+}
+
+.report-chart-canvas canvas { max-width: 100%; }
+
+.report-chart-empty {
+    text-align: center;
+    padding: 90px 12px;
+    color: var(--admin-muted);
+}
+
+@media (max-width: 1050px) {
+    .report-chart-grid { grid-template-columns: minmax(0, 1fr); }
+    .report-chart-canvas { height: 240px; }
+}
+
+.report-table.reservation-table { min-width: 0; }
+.report-table :is(th, td) { padding: var(--space-2); }
+.report-table td:first-child { white-space: nowrap; }
+.report-table tr[hidden], .report-pagination[hidden] { display: none; }
+.report-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-3); }
+.report-pagination button { padding-inline: var(--space-3); font: inherit; cursor: pointer; }
+.report-pagination button[aria-disabled="true"] { opacity: .65; cursor: default; }
+
+.report-print-header { display: none; }
+.report-export-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; max-width: 100%; }
+.report-export-actions > :is(a,button) { white-space: nowrap; }
+.report-view-switch { flex-wrap: wrap; max-width: 100%; margin-top: var(--space-4); }
+.report-view-switch button { flex: 1 1 auto; }
+[data-report-panel][hidden] { display: none; }
+
+@media print {
+    @page { size: A4; margin: 12mm; }
+    :root[data-theme], :root { color-scheme: light; background: #fff; }
+    .admin-page { background-color: #fff !important; }
+
+    .admin-page, .admin-sidebar-collapsed .admin-page,
+    .admin-workspace, .admin-main {
+        display: block !important;
+        width: auto;
+        min-height: 0;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: #222;
+        animation: none;
+    }
+
+    .admin-sidebar, .admin-topbar, .admin-skip, .admin-footer,
+    .admin-welcome, .report-filter, .report-pagination, .report-view-switch,
+    .admin-feedback-modal, details > summary { display: none !important; }
+
+    .report-print-header { display: block; margin-bottom: 16pt; border-bottom: 1px solid #555; padding-bottom: 8pt; }
+    [data-report-panel][hidden] { display: block !important; }
+    .report-print-header h1 { font-size: 18pt; color: #222; }
+    .report-print-header p { font-size: 10pt; margin: 3pt 0; }
+
+    .admin-main .admin-section { margin: 12pt 0; }
+    .admin-main :is(.reservation-panel, .admin-metric) {
+        background: #fff !important;
+        color: #222 !important;
+        border: 1px solid #bbb;
+        box-shadow: none;
+        padding: 8pt;
+    }
+    .admin-main :is(h2, h3, p, td, th, .admin-metric-value) { color: #222 !important; }
+    .admin-section-heading, .admin-metric, .report-chart { break-inside: avoid; }
+    .admin-section-heading, .report-chart h3 { break-after: avoid; }
+    .admin-metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8pt; }
+    .admin-metric-value { font-size: 16pt; }
+    .report-chart-grid { display: block; }
+    .report-chart { margin-bottom: 8pt; }
+    .report-chart-canvas { height: 210px; }
+    .report-chart-canvas canvas { max-width: 100% !important; max-height: 210px; }
+    .reservation-table-wrap { overflow: visible !important; max-width: none; }
+    .report-table.reservation-table { width: 100%; min-width: 0; font-size: 9pt; }
+    .report-table thead { display: table-header-group; }
+    .report-table tr { break-inside: avoid; }
+    .report-table tr[hidden] { display: table-row !important; }
+    .report-table :is(th, td) { padding: 5pt; border-bottom: 1px solid #ccc; background: #fff !important; }
+}

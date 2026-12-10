@@ -1,0 +1,19 @@
+.extension-comparison {
+    margin: 16px 0;
+    padding: 12px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--ink-strong);
+    font-size: var(--font-small);
+}
+.extension-comparison h3 { margin: 0 0 8px; font-size: 15px; }
+.extension-comparison p { margin: 0 0 12px; line-height: 1.5; }
+.extension-comparison table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.extension-comparison th, .extension-comparison td { padding: 8px 4px; border-bottom: 1px solid var(--border); text-align: right; overflow-wrap: anywhere; vertical-align: top; }
+.extension-comparison th:first-child { width: 37%; text-align: left; }
+.extension-comparison tbody th { font-weight: 400; }
+.extension-comparison td:last-child { font-weight: 600; }
+.extension-comparison-totals { margin: 12px 0 0; }
+.extension-comparison-totals div { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; }
+.extension-comparison-totals dd { margin: 0; font-weight: 600; text-align: right; }

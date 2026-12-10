@@ -1,0 +1,399 @@
+
+/* ===============================
+   BELLA VISTA PHOTO GALLERY
+================================ */
+
+.bv-gallery {
+    padding: 75px 20px 90px;
+    background: var(--cream);
+}
+
+.bv-gallery__panel {
+    max-width: 1050px;
+    margin: auto;
+    padding: 38px 45px 40px;
+
+    background: var(--surface-tint);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* PHOTO GALLERY HEADER */
+
+.bv-gallery__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.bv-gallery__header h2 {
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink-strong);
+}
+
+/* PHOTO GALLERY SUBTEXT */
+
+.bv-gallery__description {
+    font-size: 14px;
+    color: var(--muted-text);
+
+    text-align: center;
+    margin: 20px auto 0;
+
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+/* ===============================
+   CAROUSEL
+================================ */
+
+.bv-carousel {
+    --card-width: clamp(220px, 28vw, 300px);
+    --card-height: clamp(305px, 38vw, 395px);
+    --side-gap: clamp(170px, 24vw, 270px);
+
+    position: relative;
+    margin-top: 15px;
+}
+
+.bv-carousel__stage {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+}
+
+/* ALL CARDS */
+
+.bv-carousel__slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: var(--card-width);
+    height: var(--card-height);
+
+    margin: 0;
+    overflow: hidden;
+    border-radius: 20px;
+
+    background: var(--primary);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.55);
+
+    transition:
+        transform 0.55s ease,
+        opacity 0.55s ease,
+        visibility 0.55s ease;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.16);
+}
+
+/* CENTER IMAGE */
+
+.bv-carousel__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 3;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    box-shadow: 0 16px 35px rgba(0,0,0,0.23);
+}
+
+/* LEFT IMAGE */
+
+.bv-carousel__slide.is-prev {
+    opacity: 0.85;
+    visibility: visible;
+    z-index: 2;
+
+    transform:
+        translate(
+            calc(-50% - var(--side-gap)),
+            -50%
+        )
+        scale(0.72);
+}
+
+/* RIGHT IMAGE */
+
+.bv-carousel__slide.is-next {
+    opacity: 0.85;
+    visibility: visible;
+    z-index: 2;
+
+    transform:
+        translate(
+            calc(-50% + var(--side-gap)),
+            -50%
+        )
+        scale(0.72);
+}
+
+/* IMAGES */
+
+.bv-carousel__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bv-carousel__slide.is-prev img,
+.bv-carousel__slide.is-next img {
+    filter: brightness(0.85);
+}
+
+/* CAPTIONS */
+
+.bv-carousel__slide figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 40px 12px 18px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.75)
+    );
+
+    color: var(--on-primary);
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* ===============================
+   NAVIGATION ARROWS
+================================ */
+
+.bv-carousel__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.88);
+    color: var(--ink-strong);
+
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 5;
+
+    transition: background 0.25s ease;
+}
+
+.bv-carousel__arrow.prev {
+    left: 5px;
+}
+
+.bv-carousel__arrow.next {
+    right: 5px;
+}
+
+.bv-carousel__arrow:hover {
+    background: var(--action-gold);
+    color: var(--on-primary);
+}
+
+/* ===============================
+   INDICATOR DOTS
+================================ */
+
+.bv-carousel__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 0;
+}
+
+.bv-carousel__dot {
+    width: 10px;
+    height: 6px;
+
+    border: none;
+    border-radius: 10px;
+    padding: 0;
+
+    background: #AEB3A6;
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        background 0.3s ease;
+}
+
+.bv-carousel__dot.active {
+    width: 30px;
+    background: var(--primary);
+}
+
+.bv-carousel__arrow:focus-visible,
+.bv-carousel__dot:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+/* ===============================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+    .bv-gallery__panel {
+        padding: 30px 20px;
+    }
+
+    .bv-carousel {
+        --side-gap: clamp(155px, 25vw, 225px);
+    }
+
+    .bv-carousel__stage {
+        height: 420px;
+    }
+}
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+    .bv-gallery {
+        padding: 55px 10px;
+    }
+
+    .bv-gallery__panel {
+        padding: 25px 12px 30px;
+    }
+
+    .bv-gallery__header h2 {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .bv-gallery__counter {
+        font-size: 13px;
+    }
+
+    .bv-gallery__description {
+        font-size: 12px;
+    }
+
+    .bv-carousel {
+        --card-width: clamp(185px, 56vw, 235px);
+        --card-height: clamp(265px, 78vw, 310px);
+        --side-gap: clamp(118px, 39vw, 170px);
+    }
+
+    .bv-carousel__stage {
+        height: 350px;
+    }
+
+    .bv-carousel__arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .bv-carousel__slide figcaption {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bv-carousel__slide,
+    .bv-carousel__arrow,
+    .bv-carousel__dot {
+        transition: none;
+    }
+}
+
+
+/* Keep the original indicator shapes with a larger clickable area. */
+.bv-carousel__dots { gap: 0; }
+.bv-carousel__dot, .bv-carousel__dot.active {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    background: transparent;
+}
+.bv-carousel__dot::before {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-radius: 10px;
+    background: var(--control-border);
+    transition: width var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease);
+}
+.bv-carousel__dot.active::before { width: 30px; background: var(--primary); }
+@media (prefers-reduced-motion: reduce) {
+    .bv-carousel__dot::before { transition: none; }
+}
+
+
+/* ===============================
+   DEPTH, SIDE-PHOTO NAVIGATION, KEN BURNS
+================================ */
+.bv-carousel__stage { perspective: 1400px; touch-action: pan-y; }
+.bv-carousel__slide {
+    transition:
+        transform 720ms cubic-bezier(.22, 1, .36, 1),
+        opacity 520ms cubic-bezier(.22, 1, .36, 1),
+        filter 520ms cubic-bezier(.22, 1, .36, 1),
+        box-shadow 520ms ease,
+        visibility 720ms;
+}
+.bv-carousel__slide.is-prev { transform: translate(calc(-50% - var(--side-gap)), -50%) scale(.72) rotateY(14deg); filter: blur(1.2px) saturate(.85); cursor: pointer; }
+.bv-carousel__slide.is-next { transform: translate(calc(-50% + var(--side-gap)), -50%) scale(.72) rotateY(-14deg); filter: blur(1.2px) saturate(.85); cursor: pointer; }
+.bv-carousel__slide img { transition: filter 420ms ease, transform 6s ease-out; }
+.bv-carousel__slide.is-active img { transform: scale(1.06); }
+
+@media (hover: hover) {
+    .bv-carousel__slide.is-prev:hover, .bv-carousel__slide.is-next:hover { opacity: 1; filter: none; }
+    .bv-carousel__slide.is-prev:hover { transform: translate(calc(-50% - var(--side-gap) + 14px), -50%) scale(.76) rotateY(9deg); }
+    .bv-carousel__slide.is-next:hover { transform: translate(calc(-50% + var(--side-gap) - 14px), -50%) scale(.76) rotateY(-9deg); }
+    .bv-carousel__slide.is-prev:hover img, .bv-carousel__slide.is-next:hover img { filter: brightness(1); }
+}
+.bv-carousel__arrow svg { display: block; }
+.bv-carousel__arrow { color: #353E2B; transition: background-color 220ms ease, color 220ms ease, scale 220ms ease; }
+.bv-carousel__arrow:active { scale: .92; }
+.bv-carousel__slide figcaption { transition: opacity 420ms ease 160ms, translate 520ms cubic-bezier(.22, 1, .36, 1) 160ms; }
+.bv-carousel__slide:not(.is-active) figcaption { opacity: 0; translate: 0 10px; }
+
+/* Panel surfaces follow the theme. */
+.bv-gallery__panel { background: var(--surface-tint); }
+.bv-gallery__description { color: var(--muted-text); }
+
+@media (prefers-reduced-motion: reduce) {
+    .bv-carousel__slide, .bv-carousel__slide img, .bv-carousel__slide figcaption { transition: none; }
+    .bv-carousel__slide.is-active img { transform: none; }
+    .bv-carousel__slide.is-prev, .bv-carousel__slide.is-next { filter: none; }
+}

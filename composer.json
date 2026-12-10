@@ -1,0 +1,8 @@
+{
+    "name": "bella-vista/hotel-reservation-system",
+    "description": "Bella Vista Hotel Reservation System",
+    "require": {
+        "php": ">=8.2",
+        "phpmailer/phpmailer": "^7.0"
+    }
+}

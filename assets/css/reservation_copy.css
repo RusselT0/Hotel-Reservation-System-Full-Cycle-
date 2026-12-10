@@ -1,0 +1,23 @@
+.bv-copy-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.bc-info-row .bv-copy-value { justify-content: flex-end; }
+.bv-copy-button {
+    min-height: var(--control-height);
+    padding: 6px 10px;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink-strong);
+    font: inherit;
+    font-size: var(--font-small);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.bv-copy-button:hover { background: var(--surface-tint); }

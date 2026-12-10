@@ -1,0 +1,215 @@
+/* Rooms and facilities catalog */
+.rooms-section { padding: clamp(46px, 7vw, 96px) 0; background: var(--surface); }
+.rooms-header { margin-bottom: var(--space-6); text-align: center; }
+.rooms-header h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; color: var(--ink-strong); }
+.rooms-description { color: var(--muted-text); margin-top: var(--space-2); }
+.rooms-section .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: var(--space-4); overflow: visible; padding: 0; }
+.rooms-section .room-card { min-width: 0; width: auto; height: auto; display: grid; border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); }
+.rooms-section .room-card-open { display: grid; grid-template-rows: auto 1fr; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; overflow: hidden; text-align: left; background: transparent; color: var(--ink-strong); font: inherit; cursor: pointer; }
+.rooms-section .room-card-open:focus-visible { outline-offset: 3px; }
+.rooms-section .room-card img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+.rooms-section .room-card-content { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; align-items: start; gap: 4px; padding: var(--space-4); }
+.rooms-section .room-card-content h3 { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.05; }
+.rooms-section .room-card-content p { color: var(--muted-text); font-size: var(--font-small); }
+.room-card-content strong { font-size: 1.1rem; }
+.room-card-content strong span { font-size: var(--font-small); font-weight: 400; }
+.room-view { color: var(--gold-ink); font-weight: 700; margin-top: var(--space-2); }
+.room-card-open:hover .room-view { text-decoration: underline; text-underline-offset: .2em; }
+
+/* =========================
+   ROOM DETAILS MODAL
+========================= */
+
+.room-modal {
+    position: fixed;
+    inset: 0;
+
+    width: min(90%, 500px);
+    max-height: 85vh;
+
+    margin: auto;
+    padding: 35px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: var(--surface);
+    color: var(--ink-strong);
+}
+
+.room-modal::backdrop {
+    background: rgba(0,0,0,0.65);
+}
+
+.room-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+
+    border: none;
+    background: transparent;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.room-modal h2 {
+    margin-bottom: 18px;
+}
+
+.room-modal p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.room-book-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+
+    background: var(--action-gold);
+    color: var(--on-primary);
+
+    border: none;
+    border-radius: var(--radius-control);
+
+    font-size: var(--font-small);
+}
+
+.room-book-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.room-modal-note {
+    margin-top: 12px;
+    font-size: var(--font-small);
+    color: var(--muted-text);
+}
+
+/* DYNAMIC ROOM DETAILS */
+
+.room-modal {
+    width: min(600px, calc(100vw - 32px));
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.room-modal [hidden] {
+    display: none !important;
+}
+
+.room-modal-section {
+    margin: 22px 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.room-modal-section h3 {
+    font-size: var(--font-body);
+    font-weight: 600;
+    color: var(--ink-strong);
+    margin-bottom: 15px;
+}
+
+#roomModalBeds,
+#roomModalFeatures {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#roomModalBeds li,
+#roomModalFeatures li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    font-size: var(--font-small);
+    line-height: 1.5;
+    color: var(--muted-text);
+}
+
+#roomModalBeds li::before,
+#roomModalFeatures li::before {
+    content: "\2713";
+    color: var(--gold-ink);
+    font-weight: 700;
+}
+
+#roomModalPrice {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold-ink);
+}
+
+#roomModalFee {
+    font-size: var(--font-small);
+    line-height: 1.6;
+}
+
+.room-book-btn {
+    cursor: pointer;
+}
+
+
+.room-modal h2 { padding-right: 44px; font-family: var(--font-display); font-size: 2rem; }
+.room-modal-close { min-width: var(--control-height); min-height: var(--control-height); }
+.room-book-btn { min-height: var(--control-height); font-weight: 600; }
+.room-book-btn:hover { background: var(--action-gold-hover); }
+
+/* Four catalog entries: avoid a lone orphan card on mid-width screens. */
+@media (min-width: 700px) and (max-width: 1080px) {
+    .rooms-section .room-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =========================
+   RICHER ROOM CARDS
+========================= */
+.rooms-section .room-card {
+    transition: translate 420ms var(--ease-out-expo), box-shadow 420ms var(--ease-out-expo), border-color 260ms ease;
+}
+.rooms-section .room-card-open { position: relative; }
+.room-card-media { display: block; overflow: hidden; }
+.rooms-section .room-card .room-card-media img { display: block; transition: scale 900ms var(--ease-out-expo), filter 420ms ease, clip-path 1100ms var(--ease-out-expo); }
+.room-card-price {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .94);
+    color: #353E2B;
+    font-size: 1rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    box-shadow: 0 6px 16px -4px rgb(0 0 0 / .3);
+}
+:root[data-theme="dark"] .room-card-price { background: rgb(28 33 24 / .92); color: #F2EFE7; }
+.room-card-price span { color: inherit; opacity: .75; }
+.room-card-meta { display: inline-flex; align-items: center; gap: 6px; }
+.room-card-icon { flex: none; color: var(--gold-ink); }
+.rooms-section .room-card-content h3 {
+    padding-bottom: 4px;
+    background: linear-gradient(var(--secondary), var(--secondary)) 0 100% / 0 1px no-repeat;
+    transition: background-size 520ms var(--ease-out-expo);
+}
+.room-view { display: inline-flex; align-items: center; gap: 6px; }
+.room-view::after { content: ""; width: 14px; height: 1px; background: currentColor; transition: width 420ms var(--ease-out-expo); }
+@media (hover: hover) {
+    .rooms-section .room-card:hover { translate: 0 -6px; border-color: var(--hairline-gold); box-shadow: 0 24px 40px -20px rgb(var(--shadow-rgb) / .35); }
+    .rooms-section .room-card:hover .room-card-media img { scale: 1.07; }
+    .rooms-section .room-card:hover .room-card-content h3 { background-size: 100% 1px; }
+    .rooms-section .room-card:hover .room-view::after { width: 26px; }
+}
+.rooms-section .room-card-open:focus-visible .room-card-content h3 { background-size: 100% 1px; }
+@media (prefers-reduced-motion: reduce) {
+    .rooms-section .room-card, .rooms-section .room-card .room-card-media img, .rooms-section .room-card-content h3, .room-view::after { transition: none; }
+    .rooms-section .room-card:hover { translate: none; }
+}

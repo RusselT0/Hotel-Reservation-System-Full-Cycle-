@@ -1,0 +1,11 @@
+Options -Indexes
+
+<FilesMatch "(?i)\.sql(?:\.gz)?$">
+    Require all denied
+</FilesMatch>
+
+RedirectMatch 404 "(?i)(^|/)\.(git|agents|codex)(/|$)"
+
+<Files "recaptcha_local.php">
+    Require all denied
+</Files>

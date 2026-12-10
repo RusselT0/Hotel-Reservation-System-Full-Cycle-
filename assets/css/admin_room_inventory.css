@@ -1,0 +1,25 @@
+.inventory-form input:not([type="hidden"]):not([type="checkbox"]) {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-control);
+    font: inherit;
+}
+.inventory-options { display:grid; gap:8px; padding:12px; border:1px solid var(--admin-border); border-radius: var(--radius-control); min-width:0; }
+.inventory-options[hidden] { display:none; }
+.inventory-options [data-facility-scope][hidden] { display:none; }
+.inventory-options legend { font-weight:600; font-size: var(--font-small); }
+.room-type-image-preview { display:block; width:100%; max-width:280px; aspect-ratio:16/9; object-fit:cover; border-radius: var(--radius-control); }
+
+/* Room type photo picker: the preview itself is the upload target. */
+.room-photo-field { display: grid; gap: 6px; }
+.room-photo-label { font-size: var(--font-small); font-weight: 600; color: var(--ink-strong); }
+.room-photo-label em { font-style: normal; font-weight: 400; color: var(--muted-text); }
+.room-photo-picker { position: relative; display: block; max-width: 360px; border: 2px dashed var(--control-border); border-radius: var(--radius-panel); overflow: hidden; cursor: pointer; transition: border-color var(--motion-fast) ease; }
+.room-photo-picker:hover { border-color: var(--primary); }
+.room-photo-field:focus-within .room-photo-picker { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.room-photo-picker .room-type-image-preview { max-width: none; border-radius: 0; }
+.room-photo-field.is-new:not(.has-photo) .room-type-image-preview { filter: grayscale(1) opacity(.35); }
+.room-photo-cta { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; padding: 8px 14px; border-radius: var(--radius-control); background: var(--primary); color: var(--on-primary); font-size: var(--font-small); font-weight: 700; white-space: nowrap; box-shadow: 0 4px 12px rgba(37, 43, 35, .25); }
+.room-photo-field { position: relative; }
+.room-photo-input { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0 !important; border: 0 !important; opacity: 0; overflow: hidden; }

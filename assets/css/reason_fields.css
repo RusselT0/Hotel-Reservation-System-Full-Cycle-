@@ -1,0 +1,19 @@
+.reason-field, .reason-other {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+.reason-other[hidden] { display: none; }
+.reason-field label { font-size: var(--font-small); font-weight: 600; color: var(--ink-strong); }
+.reason-field :is(select, textarea) {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink-strong);
+    font: inherit;
+}
+.reason-field textarea { resize: vertical; }

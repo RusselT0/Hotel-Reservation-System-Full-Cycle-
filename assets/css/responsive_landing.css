@@ -1,0 +1,1154 @@
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* TABLET */
+@media (max-width: 900px) {
+
+    /* NAVBAR */
+    .navbar {
+        height: auto;
+        min-height: 65px;
+
+        padding: 12px 15px;
+
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .nav-links {
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 8px 16px;
+    }
+
+    .nav-links a {
+        font-size: clamp(11px, 1.6vw, 14px);
+        white-space: nowrap;
+    }
+
+    /* HERO TEXT */
+    .hero-visual .hero-content {
+        top: 130px;
+        width: 94%;
+    }
+
+    /* AVAILABILITY FORM */
+    .availability-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 25px 20px;
+        gap: 18px;
+    }
+
+    .availability-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        border-radius: 6px;
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 48px;
+        font-size: 14px;
+    }
+    
+    /* AVAILABILITY PAGE - TABLET */
+
+    .avp-search-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 15px auto 0;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .avp-search-container .availability-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        width: 100%;
+        max-width: none;
+        margin: 0;
+
+        padding: 20px;
+        gap: 16px;
+
+        box-sizing: border-box;
+    }
+
+    .avp-search-form .form-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .avp-search-form .form-group input,
+    .avp-search-form .form-group select {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .avp-search-form .availability-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .avp-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .avp-room-card {
+        grid-template-columns: 160px minmax(0, 1fr);
+    }
+
+    .avp-room-price {
+        grid-column: 1 / -1;
+        align-items: flex-end;
+    }
+
+    .avp-header {
+        padding-top: 0;
+        padding-bottom: 25px;
+    }
+
+    
+    /* ==========================================
+    BOOKING PAGE - TABLET
+    ========================================== */
+
+    /* Main booking content */
+    .bk-page {
+        padding: 25px 20px 60px;
+    }
+
+    /* Force single-column booking layout */
+    .bk-page .bk-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .bk-page .bk-main-column,
+    .bk-page .bk-summary-column {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Booking summary above guest form */
+    .bk-page .bk-summary-column {
+        order: -1;
+    }
+
+    .bk-page .bk-summary-card {
+        position: static;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Prevent guest information from squeezing */
+    .bk-page .bk-panel {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .bk-page .bk-fields-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bk-page .bk-field {
+        min-width: 0;
+    }
+
+    .bk-page .bk-field input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Room image */
+    .bk-page .bk-room-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* ========================================
+    BOOKING CREATED - TABLET
+    ======================================== */
+
+    .bc-page {
+        padding: 25px 20px 60px;
+    }
+
+    .bc-page .bc-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .bc-main-column,
+    .bc-summary-column {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .bc-summary-card {
+        position: static;
+    }
+
+    .bc-summary-column {
+        order: -1;
+    }
+
+    .bc-room-image {
+        height: 220px;
+    }
+
+    /* ========================================
+    BOOKING CREATED HEADER - TABLET
+    ======================================== */
+
+    /* ==========================================
+    LOGIN PAGE - TABLET
+    ========================================== */
+
+    .auth-page {
+        padding: 25px;
+        overflow: visible;
+    }
+
+    .auth-layout {
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        max-width: 560px;
+
+        height: auto;
+        min-height: 0;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-panel {
+        width: 100%;
+        min-width: 0;
+
+        padding: 30px 40px;
+        gap: 20px;
+    }
+
+    .auth-panel::before {
+        display: none;
+    }
+
+    .auth-form-wrapper {
+        width: 100%;
+        max-width: 480px;
+
+        margin: 0 auto;
+        padding: 10px 0;
+    }
+
+    /* HOTEL BRANDING */
+
+    .auth-brand {
+        margin-bottom: 25px;
+        padding-bottom: 0;
+    }
+
+    .auth-brand::after {
+        width: 100%;
+        margin-top: 22px;
+    }
+
+    .auth-logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    /* LOGIN HEADING */
+
+    .auth-heading h1 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    /* HERO CONTAINER */
+    .hero-visual {
+        position: relative;
+        display: block;
+
+        width: 100%;
+        height: clamp(360px, 92vw, 500px);
+
+        min-height: 0;
+        max-height: none;
+
+        overflow: hidden;
+    }
+
+    /* IMAGE STAYS BEHIND TEXT */
+    .hero-image {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: 60% 65%;
+    }
+
+    .navbar {
+        width: 100%;
+        height: auto;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 6px;
+        padding: 10px 12px;
+
+        z-index: 1000;
+    }
+
+    /* LOGO AND HOTEL NAME */
+    .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 6px;
+        max-width: 100%;
+        flex-shrink: 1;
+    }
+
+    .hotel-logo {
+        width: clamp(38px, 10vw, 48px);
+        height: clamp(38px, 10vw, 48px);
+        flex-shrink: 0;
+    }
+
+    .logo-text {
+        font-size: clamp(15px, 4vw, 19px);
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    .logo-text small {
+        font-size: 11px;
+    }
+
+    /* NAVIGATION LINKS */
+    .nav-links {
+        width: 100%;
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+
+        gap: 6px 13px;
+    }
+
+    .nav-links a {
+        font-size: clamp(11px, 2.7vw, 13px);
+        white-space: nowrap;
+    }
+
+    /* HERO CONTENT OVER IMAGE */
+    .hero-visual .hero-content {
+        position: absolute;
+
+        top: clamp(130px, 30%, 175px);
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 96%;
+        max-width: 500px;
+        padding: 0 6px;
+
+        background: transparent;
+        text-align: center;
+        z-index: 2;
+    }
+
+    /* RESPONSIVE HEADING */
+    .hero-content h1 {
+        font-size: clamp(18px, 4.4vw, 27px);
+        letter-spacing: clamp(0px, 0.3vw, 1px);
+        line-height: 1.18;
+    }
+
+    /* RESPONSIVE DESCRIPTION */
+    .hero-content p {
+        font-size: clamp(11px, 2.6vw, 13px);
+        letter-spacing: 0;
+        line-height: 1.3;
+        margin-top: 8px;
+    }
+
+    /* AVAILABILITY FORM */
+    .availability-form {
+        width: 94%;
+
+        grid-template-columns: minmax(0, 1fr);
+        padding: 22px 18px;
+        gap: 15px;
+
+        margin: -20px auto 0;
+    }
+
+    .availability-btn {
+        grid-column: auto;
+        width: 100%;
+        min-height: 48px;
+        border-radius: 8px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        height: 48px;
+        font-size: 14px;
+    }
+
+    /* ABOUT SECTION */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* GALLERY */
+    .gallery-slide img {
+        height: 250px;
+    }
+
+    .gallery-control {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    /* ROOM CARDS */
+    /* SECTION HEADINGS */
+    .section-title {
+        font-size: 21px;
+        letter-spacing: 2px;
+    }
+
+    .rooms-section {
+        padding: 60px 0;
+    }
+
+    .rooms-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .rooms-header h2 {
+        font-size: 21px;
+        letter-spacing: 1px;
+    }
+
+    .rooms-description {
+        font-size: 12px;
+    }
+
+    .room-modal {
+        padding: 28px 22px;
+    }
+
+    /* Prevent sizing problems */
+    .avp-header,
+    .avp-header *,
+    .avp-main,
+    .avp-main * {
+        box-sizing: border-box;
+    }
+
+    /* HEADER */
+    .avp-header {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        padding: 0 0 20px;
+        background: var(--chrome);
+    }
+
+    /* SEARCH CONTAINER */
+    .avp-search-container {
+        position: relative;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        margin: 12px auto 0;
+        padding: 0 12px;
+    }
+
+    /* SEARCH FORM */
+    .avp-search-container .availability-form {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        inset: auto;
+        transform: none;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+
+        margin: 0;
+        padding: 16px 12px;
+
+        gap: 14px 10px;
+    }
+
+    /* FORM FIELDS */
+    .avp-search-form .form-group {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .avp-search-form .form-group label {
+        display: block;
+
+        margin-bottom: 8px;
+        font-size: 11px;
+        line-height: 1.4;
+
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    .avp-search-form .form-group input,
+    .avp-search-form .form-group select {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        height: 46px;
+        padding: 8px;
+
+        font-size: 12px;
+    }
+
+    /* KEEP REQUESTED FIELD ORDER */
+
+    /* Check-in: top left */
+    .avp-search-form .form-group:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Check-out: bottom left */
+    .avp-search-form .form-group:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    /* Room type: top right */
+    .avp-search-form .form-group:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Guests: bottom right */
+    .avp-search-form .form-group:nth-child(4) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    /* SEARCH BUTTON */
+    .avp-search-form .availability-btn {
+        grid-column: 1 / -1;
+        grid-row: 3;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+
+        margin: 0;
+    }
+
+    /* MAIN CONTENT */
+    .avp-main {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 20px 12px 50px;
+    }
+
+    .avp-breadcrumb {
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    /* ONE COLUMN FOR FILTERS AND RESULTS */
+    .avp-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        max-width: 100%;
+        gap: 22px;
+    }
+
+    .avp-sidebar,
+    .avp-results-section,
+    .avp-room-list {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* RESULTS HEADER */
+    .avp-results-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .avp-results-header h1 {
+        font-size: clamp(20px, 5vw, 25px);
+        line-height: 1.3;
+    }
+
+    /* ROOM CARDS */
+    .avp-room-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        padding: 12px;
+        gap: 14px;
+    }
+
+    .avp-room-image {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+        height: 210px;
+
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .avp-room-details,
+    .avp-room-price {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .avp-room-price {
+        grid-column: auto;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .avp-book-btn {
+        max-width: 100%;
+    }
+
+    .guest-information {
+        padding: 18px;
+    }
+
+    .guest-form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .guest-continue-btn {
+        width: 100%;
+    }
+
+    /* ==========================================
+    BOOKING PAGE - MOBILE
+    ========================================== */
+
+    /* Header and fixed navbar */
+
+    /* Keep all navigation links visible on narrow screens. */
+
+    /* Main page */
+    .bk-page {
+        padding: 22px 12px 50px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .bk-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Heading */
+    .bk-page-heading {
+        margin-bottom: 22px;
+    }
+
+    .bk-page-heading h1 {
+        font-size: clamp(23px, 6vw, 28px);
+        line-height: 1.25;
+    }
+
+    .bk-page-heading p {
+        line-height: 1.6;
+        overflow-wrap: break-word;
+    }
+
+    /* Single-column booking layout */
+    .bk-page .bk-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    /* Booking cards */
+    .bk-page .bk-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 20px 16px;
+        box-sizing: border-box;
+    }
+
+    .bk-panel-heading {
+        gap: 12px;
+    }
+
+    .bk-panel-heading > div {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .bk-panel-heading h2 {
+        font-size: 19px;
+        line-height: 1.35;
+    }
+
+    /* Guest information */
+    .bk-page .bk-fields-grid,
+    .bk-page .bk-review-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .bk-page .bk-field,
+    .bk-page .bk-field input {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Room summary */
+    .bk-page .bk-summary-column {
+        order: -1;
+    }
+
+    .bk-page .bk-summary-card {
+        position: static;
+        width: 100%;
+    }
+
+    .bk-page .bk-room-image {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+    }
+
+    .bk-summary-content {
+        padding: 20px 16px;
+    }
+
+    .bk-summary-content h2 {
+        font-size: 20px;
+    }
+
+    .bk-details-grid {
+        gap: 15px 10px;
+    }
+
+    .bk-price-row {
+        flex-wrap: wrap;
+    }
+
+    /* Add-ons */
+    .bk-addon-row {
+        gap: 12px;
+    }
+
+    .bk-addon-info {
+        min-width: 0;
+    }
+
+    /* Terms */
+    .bk-terms {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .bk-terms li {
+        overflow-wrap: break-word;
+        word-break: normal;
+        line-height: 1.65;
+    }
+
+    .bk-feedback-content {
+        padding: 25px 20px;
+    }
+
+    .bk-feedback-content h2 {
+        font-size: 20px;
+    }
+
+    /* ========================================
+    BOOKING CREATED - MOBILE
+    ======================================== */
+
+    .bc-page {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        padding: 22px 12px 50px;
+        box-sizing: border-box;
+    }
+
+    .bc-container {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .bc-heading h1 {
+        font-size: clamp(23px, 6vw, 28px);
+        line-height: 1.25;
+    }
+
+    .bc-heading p {
+        overflow-wrap: break-word;
+    }
+
+    .bc-page .bc-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .bc-card {
+        padding: 20px 16px;
+    }
+
+    .bc-section-heading {
+        gap: 12px;
+    }
+
+    .bc-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .bc-amount-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bc-amount-panel strong {
+        font-size: 22px;
+    }
+
+    .bc-summary-card {
+        position: static;
+        width: 100%;
+    }
+
+    .bc-room-image {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+    }
+
+    .bc-summary-content {
+        padding: 20px 16px;
+    }
+
+    .bc-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+    }
+
+    .bc-price-row {
+        flex-wrap: wrap;
+    }
+
+    .bc-info-row {
+        flex-wrap: wrap;
+    }
+
+    .bc-feedback-modal {
+        width: calc(100vw - 32px);
+    }
+
+    .bc-modal-content {
+        padding: 25px 20px;
+    }
+
+    /* ========================================
+    BOOKING CREATED HEADER - MOBILE
+    ======================================== */
+
+    /* Logo and hotel name */
+
+    /* Allow the receipt navigation to wrap on narrow screens. */
+
+    /* Content begins after the header */
+    .bc-page {
+        padding: 22px 12px 50px;
+    }
+
+    /* ==========================================
+    LOGIN PAGE - MOBILE
+    ========================================== */
+
+    .auth-page {
+        width: 100%;
+        min-width: 0;
+
+        min-height: 100dvh;
+        height: auto;
+
+        padding: 25px 24px;
+
+        background: var(--auth-background);
+
+        overflow: visible;
+    }
+
+    /* Remove the outer card */
+
+    .auth-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+        max-width: 440px;
+        min-width: 0;
+        min-height: 0;
+        height: auto;
+
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+
+        background: transparent;
+        overflow: visible;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+
+    /* LOGIN PANEL */
+
+    .auth-panel {
+        width: 100%;
+        min-width: 0;
+
+        padding: 0;
+        gap: 25px;
+
+        background: transparent;
+    }
+
+    .auth-form-wrapper {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+
+        margin: 0 auto;
+        padding: 10px 0;
+
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+    }
+
+    /* BRANDING */
+
+    .auth-brand {
+        margin-bottom: 24px;
+        padding-bottom: 0;
+    }
+
+    .auth-brand::after {
+        width: 100%;
+        height: 1.5px;
+
+        margin-top: 20px;
+    }
+
+    .auth-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    /* HEADINGS */
+
+    .auth-heading h1 {
+        font-size: 28px;
+    }
+
+    .auth-heading p {
+        font-size: 14px;
+    }
+
+    /* FORM FIELDS */
+
+    .auth-form {
+        gap: 20px;
+
+        padding: 0;
+        background: transparent;
+
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .auth-field input {
+        width: 100%;
+        min-width: 0;
+
+        height: 52px;
+        font-size: 16px;
+    }
+
+    .auth-submit-btn {
+        min-height: 50px;
+    }
+
+    .auth-register {
+        margin-top: 25px;
+    }
+
+    .auth-footer {
+        padding-top: 15px;
+        font-size: 11px;
+    }
+
+    .auth-modal-content {
+        padding: 25px 20px;
+    }
+
+    .auth-fields-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    /* ROOM DETAILS MODAL - MOBILE */
+    #roomModalBeds,
+    #roomModalFeatures {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .room-modal-section {
+        margin: 18px 0;
+        padding-top: 16px;
+    }
+
+    #roomModalPrice {
+        font-size: 21px;
+    }
+}
+
+
+/* =========================
+   TABLET HERO TEXT ADJUSTMENT
+   601px - 900px
+========================= */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .hero-visual .hero-content {
+        top: 125px;
+        width: 90%;
+        max-width: 700px;
+        padding: 0 15px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(21px, 2.7vw, 28px);
+        letter-spacing: 1.5px;
+        line-height: 1.15;
+    }
+
+    .hero-content p {
+        font-size: clamp(11px, 1.4vw, 13px);
+        letter-spacing: 0.2px;
+        line-height: 1.4;
+
+        max-width: 550px;
+        margin: 8px auto 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-track {
+        transition: none;
+    }
+
+    .room-card,
+    .navbar {
+        transition: none;
+    }
+}
+
+
+/* Keep every navigation link visible, including at tablet widths. */
+@media (max-width: 1050px) and (min-width: 901px) {
+    .public-navbar { gap: 12px; padding-inline: 20px; }
+    .public-navbar .nav-links { gap: 16px; }
+    .public-navbar .logo-text { font-size: 21px; }
+}

@@ -1,0 +1,11 @@
+.housekeeping-table { min-width: 1040px; }
+.housekeeping-assignment { display: grid; gap: 8px; min-width: 185px; }
+.housekeeping-assignment label { font-size: var(--font-small); font-weight: 600; color: var(--ink-strong); }
+.housekeeping-assignment select { width: 100%; padding: 8px; border: 1px solid var(--control-border); border-radius: var(--radius-control); background: var(--surface); color: var(--text); font: inherit; }
+.housekeeping-assignment button { justify-self: start; }
+.housekeeping-action-dialog > p { color:var(--admin-muted); font-size: var(--font-small); margin-bottom:12px; }
+.housekeeping-action-dialog .housekeeping-assignment { min-width:0; margin-top:16px; }
+.housekeeping-action-dialog textarea { width:100%; padding:10px; border:1px solid var(--control-border); border-radius: var(--radius-control); font:inherit; resize:vertical; }
+.housekeeping-confirm { display:flex; align-items:flex-start; gap:8px; }
+.housekeeping-decision-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.housekeeping-inspect-button { margin-top:8px; }

@@ -1,0 +1,422 @@
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    position: relative;
+    background-color: var(--chrome);
+    color: var(--on-primary);
+    padding-bottom: 80px;
+}
+
+/* Controls the visible hero height */
+.hero-visual {
+    position: relative;
+    width: 100%;
+    height: clamp(420px, 55vw, 850px);
+    overflow: hidden;
+}
+
+/* Hero image */
+.hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 65%;
+}
+
+/* Text above the hotel */
+.hero-visual .hero-content {
+    position: absolute;
+
+    top: 17%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    max-width: 1000px;
+    padding: 0 15px;
+
+    text-align: center;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: clamp(22px, 3vw, 46px);
+    font-weight: 400;
+
+    letter-spacing: clamp(1px, 0.25vw, 5px);
+    line-height: 1.2;
+}
+
+.hero-content p {
+    max-width: 650px;
+    margin: 15px auto 0;
+
+    font-size: clamp(12px, 1vw, 16px);
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+}
+
+/* =========================
+   FIXED TRANSPARENT NAVBAR
+========================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    height: auto;
+    min-height: 65px;
+
+    margin: 0;
+    padding: 5px max(30px, calc((100% - 1200px) / 2));
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    /* Completely transparent */
+    background-color: rgba(53, 62, 43, 0.15);
+
+    /* White text on the mountain */
+    color: var(--on-primary);
+
+    z-index: 9999;
+
+    transition:
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* NAVBAR WHEN SCROLLING */
+
+.navbar.is-scrolled {
+    background-color: rgba(53, 62, 43, 0.97);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+/* NAVIGATION LINK HOVER */
+
+.nav-links a:hover {
+    color: #E6D3AD;
+}
+
+/* Prevent headings from hiding behind navbar */
+html {
+    scroll-padding-top: 130px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0
+}
+
+/* HOTEL LOGO */
+.hotel-logo {
+    width: 55px;
+    height: 55px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.logo-text small {
+    font-size: 11px;
+    font-weight: normal;
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--on-primary);
+
+    transition: color 0.2s ease;
+}
+
+.nav-links .nav-account-link {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 170px;
+    white-space: nowrap;
+}
+.nav-account-link .nav-account-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.nav-account-link .bv-account-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    text-shadow: none;
+}
+
+.nav-links a:hover {
+    color: #E6D3AD;
+}
+
+
+/* =========================
+   HERO TEXT
+========================= */
+
+.hero-content {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 400;
+    letter-spacing: 5px;
+    line-height: 1.3;
+}
+
+.hero-content p {
+    max-width: 600px;
+    margin: 15px auto 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   ABOUT US & HISTORY
+========================= */
+
+.about-section {
+    padding: 75px 0;
+    background: var(--surface);
+}
+
+.about-grid {
+    max-width: 950px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 70px;
+}
+
+.about-grid p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+/* Keep the open navigation and photographic hero composition. */
+.public-navbar .nav-links a { text-underline-offset: 4px; }
+.landing-page .navbar:not(.is-scrolled) .nav-links a,
+.landing-page .navbar:not(.is-scrolled) .logo-text {
+    text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.7);
+}
+.public-navbar .nav-links a:hover { text-decoration: underline; }
+.landing-skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 10001;
+    padding: 12px 16px;
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink-strong);
+    transform: translateY(-150%);
+}
+.landing-skip:focus { transform: none; }
+.landing-page .hero-content h1,
+.landing-page .hero-content p {
+    text-shadow: 0 2px 5px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.65);
+}
+.landing-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.landing-page .hero-content h1, .landing-page .hero-content p {
+    animation: bv-enter 480ms var(--motion-ease) both;
+}
+.landing-page .hero-content p { animation-delay: 90ms; }
+.landing-page .about-grid { gap: clamp(24px, 5vw, 64px); }
+.landing-page .about-grid p { font-size: var(--font-body); line-height: 1.65; }
+.landing-page dialog[open] { animation: bv-dialog-enter var(--motion-standard) var(--motion-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+    .landing-page .hero-content h1, .landing-page .hero-content p, .landing-page dialog[open] { animation: none; }
+    .landing-page .navbar, .landing-page .nav-links a { transition: none; }
+}
+
+/* Inner pages use the same navbar in normal flow, so wrapped links reserve their own height. */
+.public-navbar-inner {
+    position: sticky;
+    top: 0;
+    background-color: var(--chrome);
+}
+.public-navbar-inner.is-scrolled { background-color: var(--chrome); }
+@media (prefers-reduced-motion: reduce) {
+    .public-navbar, .public-navbar .nav-links a { transition: none; }
+}
+.landing-page :is(.hero h1, #about h2, #gallery h2) { font-family: var(--font-display); font-weight: 700; }
+
+/* =========================
+   EDITORIAL HERO
+========================= */
+.landing-page .hero-visual .hero-content { top: 14%; }
+.landing-page .hero-content h1 {
+    font-size: clamp(2.25rem, 5.6vw, 5.25rem);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgb(0 0 0 / .55), 0 1px 3px rgb(0 0 0 / .6);
+}
+.landing-page .hero-content p:not(.hero-detail) {
+    margin-top: clamp(12px, 1.6vw, 22px);
+    font-size: clamp(.95rem, 1.2vw, 1.15rem);
+    letter-spacing: .02em;
+}
+.hero-detail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 14px;
+    margin: clamp(14px, 2vw, 26px) auto 0;
+    color: #F2E6CC;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+.hero-detail span + span::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    margin-right: 14px;
+    vertical-align: middle;
+    background: currentColor;
+    opacity: .7;
+}
+
+/* Hero entrance: the headline sharpens into place, then the lede, detail and search follow. */
+.landing-page .hero-content h1 { animation: bv-hero-title 1200ms var(--ease-out-expo) both; }
+.landing-page .hero-content p:not(.hero-detail) { animation: bv-hero-line 900ms var(--ease-out-expo) 220ms both; }
+.landing-page .hero-detail { animation: bv-hero-line 900ms var(--ease-out-expo) 380ms both; }
+.landing-page .availability-form { animation: bv-hero-line 1000ms var(--ease-out-expo) 480ms backwards; }
+.landing-page .hero-image { animation: bv-hero-image 2400ms var(--ease-out-expo) both; }
+@keyframes bv-hero-title { from { opacity: 0; translate: 0 26px; filter: blur(10px); letter-spacing: .06em; } }
+@keyframes bv-hero-line { from { opacity: 0; translate: 0 16px; } }
+@keyframes bv-hero-image { from { scale: 1.12; filter: brightness(.7); } }
+
+/* Parallax: as the page scrolls, the photo drifts slower than the page and the headline lifts away. */
+@supports (animation-timeline: scroll()) {
+    .landing-page .hero-image {
+        animation: bv-hero-image 2400ms var(--ease-out-expo) both, bv-hero-parallax linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0 100vh;
+    }
+    .landing-page .hero-visual .hero-content {
+        animation: bv-hero-lift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 55vh;
+    }
+    @keyframes bv-hero-parallax { to { translate: 0 22%; } }
+    @keyframes bv-hero-lift { to { opacity: 0; translate: 0 -40px; } }
+}
+
+/* =========================
+   ABOUT: framed photo rising into the hero band
+========================= */
+.landing-page .about-section { position: relative; }
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 6vw, 80px);
+    align-items: start;
+}
+.about-figure { position: relative; z-index: 2; margin: -56px 0 0; }
+.about-figure::before {
+    content: "";
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    z-index: -1;
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--radius-panel);
+}
+.about-figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-panel);
+    box-shadow: 0 28px 56px -18px rgb(var(--shadow-rgb) / .45);
+}
+.about-copy .section-title { text-align: left; margin-bottom: var(--space-6); color: var(--ink-strong); }
+.about-copy .bv-ornament::after { margin-left: 0; }
+.landing-page .about-copy .about-grid { grid-template-columns: 1fr; gap: 0; max-width: 62ch; margin: 0; }
+.landing-page .about-copy .about-content p:first-child::first-letter {
+    float: left;
+    margin: 6px 10px 0 0;
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    line-height: .8;
+    color: var(--gold-ink);
+}
+@media (max-width: 760px) {
+    .about-layout { grid-template-columns: 1fr; }
+    .about-figure { margin: -40px 16px 0 0; }
+    .about-figure img { aspect-ratio: 16 / 10; }
+}
+
+/* Gallery heading uses the ornament instead of a rule. */
+.bv-gallery__header { border-bottom: 0; flex-direction: column; }
+
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-page .hero-content h1, .landing-page .hero-content p, .landing-page .hero-detail,
+    .landing-page .availability-form, .landing-page .hero-image, .landing-page .hero-visual .hero-content { animation: none; }
+}
+
+/* Keep the headline clear of the fixed navigation, which wraps to several rows on phones. */
+.landing-page .hero-visual .hero-content { top: max(14%, calc(var(--nav-h, 65px) + 20px)); }
+.nav-links .nav-theme-toggle { margin-left: 4px; }
+@media (max-width: 600px) {
+    .landing-page .hero-content h1 { font-size: clamp(1.9rem, 8.4vw, 2.4rem); }
+    .landing-page .hero-visual { height: max(460px, calc(var(--nav-h, 65px) + 340px)); }
+    .nav-links .nav-theme-toggle { width: 32px; height: 32px; }
+    .hero-detail { font-size: .7rem; letter-spacing: .14em; }
+}
